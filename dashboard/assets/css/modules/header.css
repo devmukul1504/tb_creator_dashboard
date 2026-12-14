@@ -1,0 +1,340 @@
+/**
+ * Header Module - Dashboard top navbar, branding, user profile & mobile menu toggle
+ */
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: -24px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px max(24px, calc((100vw - 1232px) / 2));
+  background: var(--color-surface);
+  border: none;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  box-shadow: 0 4px 16px rgba(16, 36, 59, 0.05);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-brand-flex {
+  margin-bottom: 0;
+  gap: 10px;
+}
+
+.nav-mark-img {
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.nav-brand-text {
+  font-size: 22px;
+  letter-spacing: -0.4px;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--color-line);
+}
+
+.partner-tag {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-deep);
+  border: 1px solid var(--color-line);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.header-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Profile Info Typography & Layout */
+.user-logged-in-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-muted-light);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.user-name {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--color-ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-email {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Action Buttons (Pill shaped buttons matching design) */
+.btn-card-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-card-action.btn-submit-form {
+  background: var(--color-primary-soft);
+  border: 1.5px solid var(--color-blue-border-mid);
+  color: var(--color-primary-deep);
+}
+
+.btn-card-action.btn-submit-form:hover {
+  background: var(--color-blue-border);
+  border-color: var(--color-blue-border-hover);
+  transform: translateY(-1px);
+}
+
+.auth-back-link-wrap {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary-deep);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.auth-back-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.btn-card-action.btn-change-pw {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-line);
+  color: var(--color-ink);
+}
+
+.btn-card-action.btn-change-pw:hover {
+  background: var(--color-surface-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary-deep);
+}
+
+.btn-card-action.btn-signout {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-error-tint);
+  color: var(--color-error-bright);
+}
+
+.btn-card-action.btn-signout:hover {
+  background: var(--color-error-pale);
+  border-color: var(--color-error-vivid);
+}
+
+.user-avatar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-deep);
+  border: 1px solid var(--color-line);
+  font-family: var(--font-display);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 0;
+}
+
+/* Mobile Menu Toggle (hidden on desktop) */
+.mobile-menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-line);
+  padding: 5px 10px 5px 6px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle:focus-visible,
+.mobile-menu-toggle.active {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.user-avatar-sm {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.mobile-menu-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--color-ink-soft);
+}
+
+.mobile-menu-icon-wrap svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-menu-toggle .icon-close {
+  display: none;
+}
+
+.mobile-menu-toggle.active .icon-hamburger {
+  display: none;
+}
+
+.mobile-menu-toggle.active .icon-close {
+  display: block;
+}
+
+@keyframes menuDropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==============================================================================
+ * QUICK PERFORMANCE INSIGHTS STRIP
+ * ============================================================================== */
+.quick-insights-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: 14px 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-card);
+  gap: 16px;
+  overflow-x: auto;
+}
+
+.insight-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 170px;
+}
+
+.insight-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.insight-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.insight-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--color-muted-light);
+  line-height: 1.2;
+}
+
+.insight-value {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--color-ink);
+  margin-top: 2px;
+}
+
+.insight-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--color-line-subtle);
+  flex-shrink: 0;
+}

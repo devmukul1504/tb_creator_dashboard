@@ -1,0 +1,114 @@
+================================================================================
+             TESTBOOK CONTENT SUBMISSION — USER GUIDE
+                (Step-by-Step Guide for Submitting Content)
+================================================================================
+
+This guide is designed for creators, partners, and team members submitting 
+promotional content and videos for Testbook campaigns.
+
+Follow the simple step-by-step instructions below to submit your details.
+
+--------------------------------------------------------------------------------
+STEP 1: Enter Your Testbook Coupon Code
+--------------------------------------------------------------------------------
+- In the first field, enter your assigned Testbook Coupon Code.
+- Example: TBPASS50, SUPER20, TESTBOOK10
+- The text will automatically convert to UPPERCASE.
+- Note: This is a mandatory field. Make sure there are no typos or spaces.
+
+
+--------------------------------------------------------------------------------
+STEP 2: Select the Product Type
+--------------------------------------------------------------------------------
+Choose the product category that your content promotes:
+- [Pass]  : Select if your content is related to Testbook Pass or Pass Pro.
+- [Super] : Select if your content is related to Testbook SuperCoaching.
+
+
+--------------------------------------------------------------------------------
+STEP 3: Choose Content Format (Content Type)
+--------------------------------------------------------------------------------
+Click the dropdown menu and select the format of your published content:
+- 🎬 YT Short          (YouTube Shorts - vertical format < 60s)
+- 📹 YT Long           (YouTube Full-Length Videos)
+- 📱 Insta Reel        (Instagram Reels)
+- 📸 Insta Post        (Instagram Static Images / Carousel Posts)
+- ✈️ Telegram Post     (Telegram Channel Posts)
+- ⚡ Performance Video (Ad Creatives / Performance Videos)
+- ✨ Other             (Any format not listed above)
+
+*Note: If you select "Other", an additional text field will appear where you can 
+specify the format name (e.g., Podcast, Community Post, Webinar).*
+
+
+--------------------------------------------------------------------------------
+STEP 4: Set the Duration (HH:MM:SS)
+--------------------------------------------------------------------------------
+Use the dropdown selectors to set the exact video runtime (Hours : Minutes : Seconds).
+Examples:
+- 45-second Short / Reel       : 00 hr : 00 min : 45 sec
+- 12-minute 30-second Video    : 00 hr : 12 min : 30 sec
+- 1-hour 15-minute Video       : 01 hr : 15 min : 00 sec
+
+*Note: For static content such as "Insta Post" or "Telegram Post", setting a 
+duration is not required.*
+
+
+--------------------------------------------------------------------------------
+STEP 5: Select the Date (Video Date vs Post Date)
+--------------------------------------------------------------------------------
+- The date field dynamically adapts to your selected Content Format:
+  * For Videos (YT Short, YT Long, Reel, Performance Video): Labeled "Video Date"
+  * For Posts (Insta Post, Telegram Post): Labeled "Post Date"
+  * For Other formats: Labeled "Publish Date"
+- Pick the date on which the content was published or created from the calendar picker.
+- Important: You can only select a date within the past 10 days from today (future dates and dates older than 10 days are disabled).
+- This records a structured Date (YYYY-MM-DD) into the "Video / Post Date" column.
+- Note: This is a required field.
+
+
+--------------------------------------------------------------------------------
+STEP 6: Paste Your Content Link (Single Link Only)
+--------------------------------------------------------------------------------
+- Paste the live public link/URL of your content into the "Content Link" field.
+- Important: You can only enter ONE single link per submission.
+  * Spaces and commas are disabled in this field.
+  * Do not paste multiple URLs. For additional content, please submit another entry.
+- Examples: 
+  - https://youtube.com/shorts/...
+  - https://instagram.com/reel/...
+  - https://t.me/...
+
+
+--------------------------------------------------------------------------------
+STEP 7: Direct Video Upload (If Applicable / Performance Video)
+--------------------------------------------------------------------------------
+If you are submitting a raw video file or a Performance Video rather than a link:
+- Click the upload area to browse and select the video from your device.
+- Supported file types: MP4, MOV, MKV, WebM (Videos only).
+- You can upload large, high-resolution videos directly.
+- To remove or replace a selected file, click the 'X' icon next to the filename.
+
+
+--------------------------------------------------------------------------------
+STEP 8: Submit & Wait for Confirmation
+--------------------------------------------------------------------------------
+1. Review your entered details.
+2. Click the blue "Submit" button.
+3. If you attached a video file, a live Progress Bar will appear on the screen:
+   *IMPORTANT: Do NOT close or refresh your browser tab while the upload is in progress.*
+4. Once completed, a Green Success Banner will appear confirming your submission.
+
+
+================================================================================
+SUBMISSION CHECKLIST & BEST PRACTICES:
+================================================================================
+✓ Ensure your Coupon Code is accurate.
+✓ Verify that the Video Date matches the publication date.
+✓ Verify that your live link is publicly accessible (not set to private/unlisted).
+✓ Check that the correct product badge (Pass vs Super) is highlighted.
+✓ Wait for the green success message before closing the browser window.
+
+================================================================================
+                             THANK YOU!
+================================================================================

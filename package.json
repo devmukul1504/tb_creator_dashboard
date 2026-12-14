@@ -1,0 +1,14 @@
+{
+  "name": "testbook-content-portal",
+  "version": "1.0.0",
+  "description": "Testbook Creator Content Submission Portal",
+  "private": true,
+  "scripts": {
+    "start": "python server.py",
+    "dev": "npx vercel dev",
+    "server": "python server.py",
+    "serve": "python -m http.server 5000",
+    "deploy": "npx vercel --prod"
+  }
+}
+

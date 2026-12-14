@@ -1,0 +1,15 @@
+/**
+ * Testbook Creator Dashboard - Master Stylesheet
+ * Modular architecture: all modules are separated by concern.
+ */
+
+@import url("modules/variables.css");
+@import url("modules/base.css");
+@import url("modules/auth.css");
+@import url("modules/onboarding.css");
+@import url("modules/modal.css");
+@import url("modules/header.css");
+@import url("modules/sidebar.css");
+@import url("modules/metrics.css");
+@import url("modules/table.css");
+@import url("modules/responsive.css");

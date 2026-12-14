@@ -1,0 +1,169 @@
+================================================================================
+           TESTBOOK CONTENT & VIDEO SUBMISSION PORTAL — TUTORIAL
+================================================================================
+
+1. YEH PROJECT KYA HAI? (PROJECT OVERVIEW)
+--------------------------------------------------------------------------------
+Yeh ek full-fledged web application portal hai jiska use content creators se 
+Testbook ke liye videos, reels, posts aur submissions collect karne ke liye 
+kiya jata hai.
+
+Key Capabilities:
+- Product Type: Testbook Pass ya SuperCoaching
+- Media Format: YT Short, YT Long, Insta Reel, Insta Post, Telegram Post, Performance Video
+- Video Links: Ek sath 5 links tak submit karne ki suvidha (+ Add Another Link)
+- Direct Large Video Upload: 100MB se 5GB+ tak ki video files direct Google Drive me upload hoti hain.
+- Google Sheets Auto-Sync: Sabhi details aur Drive links automatic Google Sheet me record ho jate hain.
+- Monthly Folder Organization: Google Drive me har mahine ka alag subfolder (e.g., 2026-11) auto ban jata hai.
+
+
+================================================================================
+2. FILES AUR UNKA KAAM (PROJECT STRUCTURE)
+================================================================================
+
+1) index.html
+   - Frontend User Interface (UI).
+   - Testbook branding, responsive layout, drag-and-drop file uploader, real-time progress bar.
+
+2) Code.gs
+   - Google Apps Script backend.
+   - Google Drive aur Google Sheets ke sath bina kisi server ke direct connect karta hai.
+   - Resumable chunked upload handle karta hai taaki large files upload ho sakein.
+
+3) server.py
+   - Standalone Python Flask backend.
+   - Agar aapko local machine ya VPS/cloud server par chalana ho to iska use kiya jata hai.
+
+4) vercel.json / package.json
+   - Vercel ya kisi static hosting platform par frontend host karne ke liye configuration files.
+
+5) README.md
+   - Project ka overview aur quick setup reference.
+
+
+================================================================================
+3. DEPLOYMENT METHOD 1: GOOGLE APPS SCRIPT (RECOMMENDED - 100% FREE)
+================================================================================
+Is method me koi hosting khareedne ki zaroorat nahi hai. Sab kuch Google Workspace
+ke free cloud par chalta hai.
+
+--- STEP 1: Google Sheet Create Karein ---
+1. Browser me open karein: https://sheets.new (naya Google Sheet open hoga).
+2. Sheet ka naam rakhein: "Testbook Content Submissions".
+3. Top menu me jayein: Extensions -> Apps Script par click karein.
+
+--- STEP 2: Files Add Karein ---
+1. Apps Script editor me default "Code.gs" khulega.
+2. Is project ke "Code.gs" file ka pura code copy karein aur Apps Script ke Code.gs me paste kar dein.
+3. Code.gs ke upar CONFIG section me apna Drive Folder ID set karein:
+   
+   const CONFIG = {
+     SPREADSHEET_ID: "", 
+     SHEET_NAME: "Submissions",
+     DRIVE_FOLDER_ID: "YOUR_GOOGLE_DRIVE_FOLDER_ID_HERE"
+   };
+
+   * DRIVE FOLDER ID KAISE NIKALEIN:
+     - Google Drive me jayein aur ek folder banayein (e.g. "Testbook Uploads").
+     - Us folder ko open karein. Browser ka URL dekhein:
+       https://drive.google.com/drive/folders/1BgCL_B84Vb-Wf-G7G8Z3WuMsivmxxr_C
+     - Isme "folders/" ke baad ka hissa (1BgCL_B84Vb-Wf-G7G8Z3WuMsivmxxr_C) aapka Folder ID hai.
+
+4. Ab Apps Script me left side me "Files" ke paas "+" icon par click karein aur "HTML" select karein.
+5. File ka naam rakhein: "index" (yeh index.html ban jayega).
+6. Is project ke "index.html" ka pura code copy karke isme paste karein aur Save (Ctrl+S) karein.
+
+--- STEP 3: Deploy as Web App ---
+1. Top-right me "Deploy" button -> "New deployment" par click karein.
+2. Select type ke paas gear icon (Settings) par click karke "Web app" select karein.
+3. Details fill karein:
+   - Description: Testbook Content Submission Portal
+   - Execute as: Me (your-email@testbook.com)
+   - Who has access: Anyone (taki creators bina login ke submit kar sakein)
+4. "Deploy" par click karein.
+5. "Authorize access" ka pop-up aayega:
+   - Apna Google account select karein.
+   - "Advanced" link par click karein.
+   - "Go to Untitled project (unsafe)" par click karein.
+   - "Allow" par click karein.
+6. Aapko ek "Web App URL" milega (jaise: https://script.google.com/macros/s/.../exec).
+   Yeh aapka live web app link hai! Is link ko creators ke sath share kar sakte hain.
+
+
+================================================================================
+4. DEPLOYMENT METHOD 2: PYTHON FLASK SERVER (LOCAL YA VM KE LIYE)
+================================================================================
+
+Agar aap apne computer ya kisi VPS (Linux/Windows) par chalana chahein:
+
+1. Requirements install karein:
+   pip install flask gspread google-api-python-client google-auth-oauthlib
+
+2. Google Cloud Console se apna "token.json" ya OAuth credential file project folder me rakhein.
+
+3. "server.py" file me:
+   - SPREADSHEET_ID check/set karein.
+   - DRIVE_FOLDER_ID set karein.
+
+4. Server start karein:
+   python server.py
+
+5. Browser me open karein:
+   http://localhost:5000
+
+
+================================================================================
+5. RESUMABLE UPLOAD TECHNICAL WORKFLOW
+================================================================================
+Normal Google Apps Script me 50MB se badi file upload karne par memory timeout 
+aa jata hai. Is issue ko solve karne ke liye is project me "Direct Resumable Upload"
+implement kiya gaya hai:
+
+1. Browser -> Backend (Handshake):
+   Browser backend ko file ka naam, size aur MIME type bhejta hai aur upload session mangta hai.
+
+2. Backend -> Google Drive API:
+   Backend Google Drive se ek unique Resumable Upload Session URI generate karwata hai.
+
+3. Direct Streaming (Browser -> Google Drive):
+   Browser file ko 2MB-5MB ke chunks me direct Google Drive ke server par stream karta hai.
+   Isse Apps Script bypass ho jata hai aur kitni bhi badi file super-fast upload hoti hai.
+
+4. Submission Save (Backend -> Google Sheets):
+   File upload complete hone par Drive file link ke sath pura data Google Sheet me row add ho jata hai.
+
+
+================================================================================
+6. GOOGLE SHEET ME KAUN-KAUN SE COLUMNS BANTE HAIN?
+================================================================================
+1. Timestamp            - Submission ka exact time aur date
+2. Submission ID        - Unique tracking ID (e.g. TB-261104-152000)
+3. Coupon Code          - Testbook Coupon Code (e.g. TBPASS50)
+4. Product Type         - Pass / Super
+5. Content Type         - YT Short, YT Long, Insta Reel, etc.
+6. Duration             - Video length (standard HH:MM:SS me)
+7. Video / Post Date    - Content publish hone ki Date (YYYY-MM-DD)
+8. Content Link         - Content ka online URL / Link
+9. Uploaded File Link   - Upload hui file ka Google Drive view link
+10. Status              - "Submitted"
+
+
+================================================================================
+7. COMMON TROUBLESHOOTING & FAQS
+================================================================================
+
+Q1: "Access denied to Drive folder" error aa raha hai?
+Ans: Jis account se web app deploy kiya hai, ensure karein us account ko Google Drive 
+     ke us folder me Editor ya Owner permission mili hui hai.
+
+Q2: Code update karne ke baad changes live link par nahi dikh rahe?
+Ans: Google Apps Script me jab bhi code edit karein, "Deploy" -> "Manage deployments" 
+     -> Pencil (Edit) icon -> Version me "New version" choose karke "Deploy" karein.
+
+Q3: Kya creators ko Google account se sign in karna padega?
+Ans: Nahi, agar aapne deployment me "Who has access" ko "Anyone" select kiya hai, 
+     to creators bina login ke submit kar sakte hain.
+
+================================================================================
+                          END OF TUTORIAL
+================================================================================

@@ -1,0 +1,170 @@
+/**
+ * Variables Module - Master Theme Tokens (Clean Cyan Light Theme)
+ * Edit colors, surfaces, borders, shadows, and fonts here to re-theme the entire portal.
+ */
+:root {
+  color-scheme: light;
+
+  /* ==========================================================================
+   * 1. TYPOGRAPHY (Change fonts here)
+   * ========================================================================== */
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ==========================================================================
+   * 2. BRAND & PRIMARY ACCENT COLORS (Testbook Cyan)
+   * ========================================================================== */
+  --color-primary: #00b8c9;
+  --color-primary-strong: #008e9e;
+  --color-primary-deep: #087cae;
+  --color-primary-soft: #e9fafd;
+  --color-cyan-pale: #effbfd;
+  --color-accent: #d5f8fb;
+
+  --color-teal: #008c99;
+  --color-teal-mid: #00a8b8;
+  --color-teal-bright: #00b4c5;
+  --color-teal-deep: #0e7490;
+  --color-teal-tint: #f0fdff;
+  --color-teal-soft: #ecfeff;
+  --color-teal-pale: #e0f7fa;
+  --color-teal-border: #cffafe;
+  --color-teal-border-strong: #a5f3fc;
+  --color-cyan-light: #22d3ee;
+  --color-sky: #38bdf8;
+  --color-sky-soft: #e0f2fe;
+  --color-sky-deep: #0284c7;
+
+  /* ==========================================================================
+   * 3. NEUTRALS, TEXT & SURFACES (Crisp Light SaaS)
+   * ========================================================================== */
+  --color-white: #ffffff;
+  --color-bg-app: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f7fcfd;
+  --color-surface-muted: #f8fafc;
+  --color-surface-subtle: #f1f5f9;
+  --color-surface-mint: #f7fef9;
+  --color-surface-tint: #f0fdfc;
+  --color-surface-pure-tint: #fcfefe;
+  --color-surface-hover: #f8fbfd;
+  --color-topbar-bg: rgba(255, 255, 255, 0.92);
+
+  --bg-glow-1: rgba(213, 248, 251, 0.45);
+  --bg-glow-2: rgba(233, 250, 253, 0.5);
+
+  --color-slate-900: #0f172a;
+  --color-slate-700: #334155;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-muted: #64748b;
+  --color-muted-light: #94a3b8;
+
+  --color-line: #e2e8f0;
+  --color-line-subtle: #f1f5f9;
+  --color-line-chart: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-border-subtle: #f1f5f9;
+
+  /* ==========================================================================
+   * 4. FEEDBACK & STATUS PALETTE
+   * ========================================================================== */
+  /* Success / Emerald */
+  --color-success: #059669;
+  --color-success-deep: #047857;
+  --color-success-dark: #15803d;
+  --color-success-bright: #16a34a;
+  --color-success-mint: #34d399;
+  --color-success-soft: #ecfdf5;
+  --color-success-pale: #f0fdf4;
+  --color-success-border: #a7f3d0;
+  --color-success-border-soft: #bbf7d0;
+  --color-success-border-hover: #86efac;
+
+  /* Info / Blue */
+  --color-blue: #2563eb;
+  --color-blue-deep: #1d4ed8;
+  --color-blue-light: #60a5fa;
+  --color-blue-soft: #eff6ff;
+  --color-blue-border: #dbeafe;
+  --color-blue-border-mid: #bfdbfe;
+  --color-blue-border-hover: #93c5fd;
+
+  /* Indigo / Purple */
+  --color-indigo: #4f46e5;
+  --color-indigo-bright: #6366f1;
+  --color-purple: #7c3aed;
+  --color-indigo-soft: #eef2ff;
+  --color-indigo-border: #c7d2fe;
+  --color-indigo-border-soft: #e0e7ff;
+
+  /* Warning / Gold */
+  --color-warning: #b45309;
+  --color-warning-deep: #92400e;
+  --color-warning-soft: #fffbeb;
+  --color-warning-pale: #fef3c7;
+  --color-warning-border: #fcd34d;
+  --color-gold: #f59e0b;
+  --color-gold-soft: #fffbeb;
+  --color-gold-border: #fde68a;
+
+  /* Error / Red */
+  --color-error: #dc2626;
+  --color-error-bright: #dc2626;
+  --color-error-vivid: #ef4444;
+  --color-error-soft: #fef2f2;
+  --color-error-pale: #fef2f2;
+  --color-error-tint: #fee2e2;
+  --color-error-border: #fca5a5;
+  --color-error-border-soft: #fecaca;
+
+  /* ==========================================================================
+   * 5. SOCIAL & BRAND CHANNELS
+   * ========================================================================== */
+  --color-youtube: #ff0000;
+  --color-youtube-soft: #fef2f2;
+  --color-telegram: #229ed9;
+  --color-telegram-soft: #f0f9ff;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-soft: #f0fdf4;
+  --color-instagram-pink: #e1306c;
+  --color-instagram-purple: #833ab4;
+
+  /* ==========================================================================
+   * 6. RADII & ELEVATION SHADOWS
+   * ========================================================================== */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-full: 999px;
+
+  --shadow-soft: 0 18px 50px rgba(18, 91, 112, 0.09);
+  --shadow-card: 0 10px 30px rgba(23, 75, 91, 0.08);
+  --shadow-primary-soft: rgba(0, 142, 158, 0.15);
+  --shadow-primary-strong: rgba(0, 142, 158, 0.25);
+  --shadow-primary-art: rgba(0, 142, 158, 0.38);
+
+  /* ==========================================================================
+   * 7. LEGACY ALIASES (Backwards Compatibility)
+   * ========================================================================== */
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --cyan: var(--color-primary);
+  --cyan-dark: var(--color-primary-strong);
+  --pale: var(--color-cyan-pale);
+  --line: var(--color-line);
+  --white: var(--color-surface);
+  --shadow: var(--shadow-soft);
+  --font: var(--font-body);
+  --display: var(--font-display);
+}

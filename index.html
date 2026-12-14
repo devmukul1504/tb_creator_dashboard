@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Testbook | Content Submission Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/png" href="dashboard/assets/images/mark_48.png">
+  <link rel="stylesheet" href="dashboard/assets/css/modules/variables.css">
+  <link rel="stylesheet" href="dashboard/assets/css/modules/sidebar.css">
+  <style>
+    /* Reset & Base */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--color-bg-app);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    .submission-portal-content {
+      flex: 1;
+      width: 100%;
+      padding: 28px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .topbar-action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: var(--color-primary-soft);
+      border: 1px solid var(--color-teal-border-strong);
+      color: var(--color-primary-deep);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .topbar-action-pill:hover {
+      background: var(--color-accent);
+      border-color: var(--color-primary);
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Header & Actual Logo */
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo-img {
+      width: 180px;
+      height: auto;
+      max-width: 80%;
+      display: inline-block;
+      margin-bottom: 10px;
+      object-fit: contain;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+    }
+
+    .header-sub {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    /* Card */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--color-slate-200);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.02);
+      padding: 26px 28px;
+    }
+
+    /* Section Headers & Campaign Details Grid */
+    .section-block-head {
+      margin-bottom: 16px;
+    }
+
+    .section-block-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .section-block-sub {
+      font-size: 13px;
+      color: var(--color-muted);
+      margin-top: 3px;
+    }
+
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .campaign-grid .field {
+      margin-bottom: 0;
+    }
+
+    .campaign-grid input[type="text"] {
+      height: 44px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--color-slate-100);
+      margin: 22px 0 20px;
+    }
+
+    @media (max-width: 600px) {
+      .campaign-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    /* Form Fields */
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .req {
+      color: #ef4444;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    /* Product Type Toggle (Pass / Super) */
+    .product-toggle {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 6px;
+      border: 1px solid #e2e8f0;
+      height: 44px;
+      align-items: center;
+    }
+
+    .product-toggle input[type="radio"] {
+      display: none;
+    }
+
+    .product-toggle label {
+      flex: 1;
+      text-align: center;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      color: #64748b;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .product-toggle input[value="Pass"]:checked+label {
+      background: var(--color-teal);
+      color: var(--color-white);
+      box-shadow: 0 2px 8px rgba(0, 140, 153, 0.28);
+    }
+
+    .product-toggle input[value="Super"]:checked+label {
+      background: #ea580c;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+    }
+
+
+    /* Custom Modern Dropdown for Content Type */
+    .custom-select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .custom-select-trigger {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #94a3b8;
+      background: #ffffff;
+      outline: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .custom-select-trigger:focus,
+    .custom-select-trigger.active {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(0, 184, 201, 0.18);
+    }
+
+    .custom-select-trigger.has-value {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .custom-select-arrow {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+
+    .custom-select-trigger.active .custom-select-arrow {
+      transform: rotate(180deg);
+      stroke: var(--color-primary);
+    }
+
+    .custom-select-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 14px 30px -4px rgba(15, 23, 42, 0.15), 0 4px 8px -2px rgba(15, 23, 42, 0.05);
+      padding: 6px;
+      z-index: 50;
+      animation: selectDropdown 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes selectDropdown {
+      0% {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .custom-select-menu.open {
+      display: block;
+    }
+
+    .custom-option {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .custom-option:hover {
+      background: var(--color-teal-tint);
+      color: var(--color-primary-deep);
+    }
+
+    .custom-option.selected {
+      background: var(--color-primary-soft);
+      color: var(--color-primary-deep);
+      font-weight: 700;
+    }
+
+    .custom-option.selected::after {
+      content: '✓';
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--color-primary-deep);
+    }
+
+    /* Inputs & Selects */
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    select {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="date"] {
+      cursor: pointer;
+      -webkit-appearance: auto;
+      appearance: auto;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      padding-right: 38px;
+      cursor: pointer;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="url"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(0, 184, 201, 0.18);
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* Links Section */
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .link-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .link-item input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-del-link {
+      background: #fee2e2;
+      border: none;
+      color: #ef4444;
+      border-radius: 8px;
+      width: 36px;
+      height: 46px;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-del-link:hover {
+      background: #fecaca;
+    }
+
+    .btn-add-more {
+      width: 100%;
+      height: 42px;
+      background: #f0fdfa;
+      border: 1.5px dashed #00c2ff;
+      color: #0284c7;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-add-more:hover {
+      background: #e0f2fe;
+    }
+
+    /* Video Upload Box */
+    .upload-zone {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .upload-zone:hover {
+      border-color: #00c2ff;
+      background: #f0fdfa;
+    }
+
+    .upload-icon {
+      font-size: 24px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .upload-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .upload-hint {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* Selected File Tag */
+    .file-tag {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .file-tag.active {
+      display: flex;
+    }
+
+    .file-tag-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 85%;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .file-tag-del {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 18px;
+      cursor: pointer;
+      padding-left: 8px;
+      line-height: 1;
+    }
+
+    .file-tag-del:hover {
+      color: #ef4444;
+    }
+
+    /* Multi-Entry Ultra-Compact Card Styling */
+    .entries-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .entry-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-slate-200);
+      border-radius: 14px;
+      padding: 16px 18px 14px;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .entry-card:hover {
+      border-color: var(--color-slate-300);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .entry-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-slate-100);
+    }
+
+    .entry-card-title {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--color-ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .entry-num-badge {
+      background: var(--color-primary-soft);
+      color: var(--color-primary-deep);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .btn-remove-entry {
+      background: #fef2f2;
+      color: #ef4444;
+      border: 1px solid #fee2e2;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      line-height: 1;
+      transition: all 0.15s ease;
+    }
+
+    .btn-remove-entry:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    .entry-card .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+
+    .entry-card .form-row .field {
+      flex: 1;
+      min-width: 0;
+      margin-bottom: 0;
+    }
+
+    /* Proportional distribution for Date & Link: Date 40%, Link 60% */
+    .entry-card .date-link-row .date-field {
+      flex: 0 0 38%;
+      max-width: 38%;
+    }
+
+    .entry-card .date-link-row .link-field {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .entry-card .field {
+      margin-bottom: 10px;
+    }
+
+    .entry-card .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-card .label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+
+    .entry-card input[type="text"],
+    .entry-card input[type="url"],
+    .entry-card input[type="date"],
+    .entry-card .custom-select-trigger {
+      height: 38px;
+      font-size: 13.5px;
+      border-radius: 8px;
+      padding: 0 10px;
+    }
+
+    .entry-card .dur-select-seg select {
+      height: 38px;
+      font-size: 12.5px;
+      border-radius: 8px;
+      padding: 0 18px 0 8px;
+    }
+
+    .entry-card .dur-colon {
+      font-size: 13px;
+    }
+
+    .entry-card .custom-select-menu {
+      top: calc(100% + 4px);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .entry-card .custom-option {
+      padding: 7px 10px;
+      font-size: 13px;
+      border-radius: 6px;
+    }
+
+    /* Slim Video Upload Bar */
+    .entry-card .upload-zone {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      min-height: 38px;
+    }
+
+    .entry-card .upload-zone:hover {
+      border-color: var(--color-primary);
+      background: var(--color-teal-tint);
+    }
+
+    .entry-card .upload-icon {
+      font-size: 16px;
+      margin-bottom: 0;
+      display: inline;
+    }
+
+    .entry-card .upload-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .entry-card .upload-hint {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 0;
+    }
+
+    .entry-card .file-tag {
+      padding: 5px 10px;
+      margin-top: 6px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .form-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .btn-add-entry {
+      width: auto;
+      height: 42px;
+      padding: 0 18px;
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-slate-300);
+      color: var(--color-slate-700);
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 0;
+      transition: all 0.15s ease;
+    }
+
+    .btn-add-entry:hover {
+      background: var(--color-bg-app);
+      border-color: var(--color-primary);
+      color: var(--color-primary-deep);
+      transform: translateY(-1px);
+    }
+
+    /* Duration Dropdown Scroll Selectors */
+    .dur-select-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .dur-select-seg {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dur-select-seg select {
+      width: 100%;
+      height: 46px;
+      padding: 0 20px 0 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      background-size: 11px;
+    }
+
+    .dur-select-seg select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(0, 184, 201, 0.18);
+    }
+
+    .dur-colon {
+      font-size: 15px;
+      font-weight: 700;
+      color: #94a3b8;
+      user-select: none;
+    }
+
+    /* Submit Button */
+    .btn-submit {
+      width: auto;
+      min-width: 175px;
+      height: 42px;
+      padding: 0 26px;
+      background: var(--color-teal);
+      color: var(--color-white);
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 140, 153, 0.25);
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn-submit:hover {
+      background: var(--color-teal-deep);
+    }
+
+    @media (max-width: 580px) {
+      .form-actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .btn-add-entry,
+      .btn-submit {
+        width: 100%;
+      }
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    .btn-submit:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Status Notifications */
+    .banner {
+      display: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 18px;
+      line-height: 1.4;
+    }
+
+    .banner.success {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .banner.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .banner.loading {
+      display: block;
+      background: #f0fdfa;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    /* Top Notice Banner */
+    .notice-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.08);
+    }
+
+    .notice-banner-icon {
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: #d97706;
+    }
+
+    .notice-banner strong {
+      color: #78350f;
+    }
+
+    .notice-banner.visible {
+      display: flex;
+    }
+
+    /* Dedicated Notices Panel */
+    .notices-panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-slate-200);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .notices-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-slate-100);
+    }
+
+    .notices-panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--color-ink);
+    }
+
+    .notices-panel-title svg {
+      color: var(--color-teal);
+      flex-shrink: 0;
+    }
+
+    .notices-count-pill {
+      background: var(--color-primary-soft);
+      color: var(--color-primary-deep);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .notices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notice-card-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid var(--color-teal-border);
+      background: var(--color-teal-tint);
+      color: var(--color-slate-700);
+    }
+
+    .notice-card-item.is-warning {
+      background: var(--color-warning-soft);
+      border-color: var(--color-gold-border);
+      color: var(--color-warning-deep);
+    }
+
+    .notice-card-item.is-success {
+      background: var(--color-success-soft);
+      border-color: var(--color-success-border);
+      color: var(--color-success-deep);
+    }
+
+    .notice-card-item.is-danger {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .notice-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary-deep);
+    }
+
+    .notice-card-item.is-warning .notice-tag {
+      background: var(--color-warning-pale);
+      color: var(--color-warning);
+    }
+
+    .notice-card-item.is-success .notice-tag {
+      background: var(--color-success-border-soft);
+      color: var(--color-success-deep);
+    }
+
+    .notice-card-item.is-danger .notice-tag {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .notice-item-body strong {
+      color: var(--color-ink);
+      font-weight: 700;
+    }
+
+    .notice-card-item.is-warning .notice-item-body strong {
+      color: #78350f;
+    }
+
+    .notice-card-item.is-danger .notice-item-body strong {
+      color: #991b1b;
+    }
+
+    .notice-action-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-weight: 700;
+      color: #b91c1c;
+      text-decoration: underline;
+      word-break: break-word;
+    }
+
+    .notice-action-link:hover {
+      color: #7f1d1d;
+    }
+
+    .notices-trigger-card.has-urgent {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .notices-trigger-card.has-urgent .notices-trigger-icon {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .notices-trigger-card.has-urgent .notices-count-pill {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .notices-trigger-card.has-urgent .notices-view-label {
+      color: #b91c1c;
+    }
+
+    /* Topbar Bell Icon & Notices Modal */
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-bell-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--color-slate-200);
+      background: var(--color-surface);
+      color: var(--color-slate-700);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topbar-bell-btn:hover {
+      background: var(--color-teal-tint);
+      border-color: var(--color-teal-border);
+      color: var(--color-teal);
+    }
+
+    .topbar-bell-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--color-primary);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 13px;
+      text-align: center;
+      border: 2px solid #ffffff;
+      display: none;
+    }
+
+    .topbar-bell-badge.has-notices {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-card.notices-modal-card {
+      background: var(--color-surface);
+      max-width: 500px;
+      width: 100%;
+      text-align: left;
+      padding: 20px;
+    }
+
+    .notices-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--color-slate-100);
+    }
+
+    .notices-modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--color-slate-200);
+      background: var(--color-surface);
+      color: var(--color-slate-600);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notices-modal-close:hover {
+      background: var(--color-slate-100);
+      color: var(--color-ink);
+    }
+
+    /* Desktop Top-Right Bell Bar (> 960px) */
+    .desktop-topbar-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 16px 28px 0;
+    }
+
+    @media (max-width: 960px) {
+      .desktop-topbar-actions {
+        display: none;
+      }
+    }
+
+    /* Compact Inline Notices Trigger Card */
+    .notices-trigger-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-teal-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .notices-trigger-card:hover {
+      background: var(--color-teal-tint);
+      border-color: var(--color-primary);
+      box-shadow: 0 4px 12px rgba(0, 184, 201, 0.10);
+    }
+
+    .notices-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .notices-trigger-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notices-trigger-text {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+
+    .notices-trigger-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .notices-view-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--color-teal);
+    }
+
+    /* Form 2-Column Responsive Row */
+    .form-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: flex-start;
+    }
+
+    .form-row .field {
+      flex: 1;
+      min-width: 0;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 0 4px;
+      }
+
+      .card {
+        padding: 16px 12px;
+      }
+
+      .entry-card {
+        padding: 10px 10px 8px 10px;
+      }
+
+      .form-row,
+      .entry-card .form-row {
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .form-row .field,
+      .entry-card .form-row .field,
+      .entry-card .date-link-row .date-field,
+      .entry-card .date-link-row .link-field {
+        width: 100%;
+        max-width: 100%;
+        flex: auto;
+      }
+    }
+
+    /* Clean Minimal Upload Modal Overlay */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      position: relative;
+      animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-icon-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--color-primary-soft);
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .modal-icon-badge.success {
+      background: var(--color-success-soft);
+    }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid var(--color-teal-border);
+      border-top-color: var(--color-primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .modal-subtitle {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+
+    .modal-progress-wrap {
+      margin-bottom: 8px;
+    }
+
+    .modal-progress-track {
+      width: 100%;
+      height: 8px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .modal-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+      border-radius: 999px;
+      transition: width 0.15s ease;
+    }
+
+    .modal-progress-fill.indeterminate {
+      width: 100% !important;
+      background: linear-gradient(90deg, var(--color-primary) 25%, var(--color-cyan-light) 50%, var(--color-primary) 75%);
+      background-size: 200% 100%;
+      animation: shimmerAnim 1.4s infinite linear;
+    }
+
+    .modal-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .modal-progress-meta .timer-text {
+      font-variant-numeric: tabular-nums;
+      color: var(--color-primary-deep);
+    }
+
+    .btn-modal-done {
+      display: none;
+      width: 100%;
+      height: 44px;
+      background: var(--color-primary);
+      color: var(--color-white);
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 3px 10px rgba(0, 184, 201, 0.25);
+      transition: background 0.15s ease;
+    }
+
+    .btn-modal-done:hover {
+      background: var(--color-primary-strong);
+    }
+
+    /* Upload & Submission Progress Box */
+    .progress-box {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .alert-do-not-close {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .alert-do-not-close .warning-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      animation: alertPulse 1.4s infinite;
+    }
+
+    @keyframes alertPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .progress-timer {
+      font-variant-numeric: tabular-nums;
+      color: #0284c7;
+      font-weight: 700;
+      background: #e0f2fe;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00baf2, #0284c7);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .progress-fill.indeterminate {
+      width: 100% !important;
+      background: linear-gradient(90deg, #00baf2 25%, #38bdf8 50%, #00baf2 75%);
+      background-size: 200% 100%;
+      animation: shimmerAnim 1.5s infinite linear;
+    }
+
+    @keyframes shimmerAnim {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    .progress-subtext {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* Mobile Enhancements (Screens <= 640px) */
+    @media (max-width: 640px) {
+      .submission-portal-content {
+        padding: 16px 12px 32px;
+      }
+
+      .card {
+        padding: 22px 16px;
+        border-radius: 14px;
+      }
+
+      .logo-img {
+        width: 155px;
+      }
+
+      .header-title {
+        font-size: 18px;
+      }
+
+      /* Prevent iOS Safari from auto-zooming by ensuring inputs are 16px font */
+      input[type="text"],
+      input[type="email"],
+      input[type="url"],
+      input[type="date"],
+      select {
+        font-size: 16px;
+        height: 48px;
+      }
+
+      .btn-submit {
+        height: 50px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="portal-shell">
+    <!-- Shared Modular Sidebar (Single Source of Truth via dashboard/assets/js/modules/portal-sidebar.js) -->
+    <div id="portalSidebarMount" style="display:contents;" data-sidebar-mode="submission"></div>
+
+    <!-- Main Workspace -->
+    <div class="portal-main">
+      <!-- Mobile Topbar (Hamburger on Mobile/Tablet + Brand + Login/Dashboard Link) -->
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-hamburger-btn" id="mobileHamburgerBtn" onclick="toggleSidebarDrawer()"
+            aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-brand">
+            <img src="dashboard/assets/images/testbook_mark.png" alt="Testbook" class="topbar-brand-logo"
+              onerror="this.style.display='none'">
+            <div>
+              <div class="topbar-brand-name">testbook</div>
+              <div class="topbar-brand-sub">Content Submission</div>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="topbarNoticesBtn" class="topbar-bell-btn" onclick="openNoticesModal()"
+            aria-label="View Notices" title="Notices">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="topbarNoticesBadge" class="topbar-bell-badge"></span>
+          </button>
+          <a href="dashboard/" id="topbarDashboardLink" class="topbar-action-pill">
+            <span>Login</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Desktop Top-Right Bell Action -->
+      <div class="desktop-topbar-actions">
+        <button type="button" id="desktopNoticesBtn" class="topbar-bell-btn" onclick="openNoticesModal()"
+          aria-label="View Notices" title="Notices">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="desktopNoticesBadge" class="topbar-bell-badge"></span>
+        </button>
+      </div>
+
+      <div class="submission-portal-content">
+        <div class="container">
+          <!-- Submission Window Notice Banner -->
+          <div id="submissionWindowNotice" class="notice-banner" role="note" aria-label="Submission Window Notice">
+            <svg class="notice-banner-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div>
+              <strong>Important Update:</strong> All creators must submit videos that went live up to
+              <strong>8th December 2026</strong> by <strong>9th December, 3:00 PM IST</strong>. Going forward, all videos must be
+              submitted within <strong>48 hours</strong> of going live. Late submissions will not be accepted by the
+              portal and will not be eligible for payment.
+            </div>
+          </div>
+
+          <!-- Compact Notices Trigger Card (Opens Notices Modal) -->
+          <button type="button" id="portalNoticesBox" class="notices-trigger-card" onclick="openNoticesModal()"
+            aria-label="Check the updated notices" style="display: none;">
+            <div class="notices-trigger-left">
+              <span class="notices-trigger-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </span>
+              <span class="notices-trigger-text">Check the updated notices</span>
+            </div>
+            <div class="notices-trigger-right">
+              <span class="notices-count-pill" id="noticesCountPill">0</span>
+              <span class="notices-view-label">View &rsaquo;</span>
+            </div>
+          </button>
+
+          <!-- Main Card -->
+          <div class="card">
+            <form id="submissionForm" onsubmit="handleFormSubmit(event)" novalidate>
+
+              <!-- Section 1: Campaign Details -->
+              <div class="section-block-head">
+                <div class="section-block-title">Campaign Details</div>
+                <div class="section-block-sub">Enter your assigned coupon code and select the promoted product.</div>
+              </div>
+
+              <div class="campaign-grid">
+                <div class="field">
+                  <label for="couponCode" class="label">Testbook Coupon Code <span class="req">*</span></label>
+                  <input type="text" id="couponCode" name="couponCode" placeholder="E.G. TBPASS50"
+                    style="text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;"
+                    oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '')" required>
+                </div>
+
+                <div class="field">
+                  <label class="label">Product Type <span class="req">*</span></label>
+                  <div class="product-toggle">
+                    <input type="radio" name="productType" id="pPass" value="Pass" checked>
+                    <label for="pPass">Pass</label>
+
+                    <input type="radio" name="productType" id="pSuper" value="Super">
+                    <label for="pSuper">Super</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-divider"></div>
+
+              <!-- Section 2: Content Entries -->
+              <div class="section-block-head">
+                <div class="section-block-title">Content Entries</div>
+                <div class="section-block-sub">Add one or more published links or video files for this campaign.</div>
+              </div>
+
+              <!-- Dynamic Multi-Entry Content Section -->
+              <div class="entries-wrapper" id="entriesContainer">
+                <!-- Cards dynamically injected via JavaScript -->
+              </div>
+
+              <!-- Bottom Action Bar -->
+              <div class="form-actions-bar">
+                <button type="button" id="btnAddEntry" class="btn-add-entry" onclick="addEntryCard()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  Add Another Content Entry
+                </button>
+
+                <button type="submit" id="btnSubmit" class="btn-submit">
+                  Submit Content
+                </button>
+              </div>
+
+              <!-- Notification Banner -->
+              <div id="statusBanner" class="banner"></div>
+
+            </form>
+          </div>
+        </div><!-- /.container -->
+      </div><!-- /.submission-portal-content -->
+    </div><!-- /.portal-main -->
+  </div><!-- /.portal-shell -->
+
+  <script>
+    // State management for multiple entries
+    let cardIdCounter = 0;
+    let activeCardIds = [];
+    const cardSelectedFiles = {};
+    const cardDuplicateStatus = {};
+    let isSubmitting = false;
+
+    // Helper: Build duration select options
+    function getDurationOptions(max, unit) {
+      let html = '';
+      for (let i = 0; i <= max; i++) {
+        const val = String(i).padStart(2, '0');
+        html += `<option value="${val}">${val} ${unit}</option>`;
+      }
+      return html;
+    }
+
+    // Helper: Add a new Content Entry Card
+    function addEntryCard() {
+      cardIdCounter++;
+      const id = cardIdCounter;
+      activeCardIds.push(id);
+      cardSelectedFiles[id] = null;
+      cardDuplicateStatus[id] = false;
+
+      const container = document.getElementById('entriesContainer');
+      const cardEl = document.createElement('div');
+      cardEl.className = 'entry-card';
+      cardEl.id = `entryCard_${id}`;
+
+      cardEl.innerHTML = `
+        <div class="entry-card-header">
+          <div class="entry-card-title">
+            <span class="entry-num-badge" id="entryBadge_${id}">#${activeCardIds.length}</span>
+            <span>Content Entry</span>
+          </div>
+          <button type="button" class="btn-remove-entry" id="btnRemove_${id}" onclick="removeEntryCard(${id})" title="Remove this entry">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+            Remove
+          </button>
+        </div>
+
+        <!-- Row 1: Content Format & Duration (2 Columns) -->
+        <div class="form-row format-dur-row" id="formatDurationRow_${id}">
+          <div class="field" id="contentTypeField_${id}">
+            <label class="label">Content Type <span class="req">*</span></label>
+            <input type="hidden" id="contentType_${id}" name="contentType" value="" required>
+
+            <div class="custom-select-wrap">
+              <div id="customSelectTrigger_${id}" class="custom-select-trigger" onclick="toggleCustomSelect(${id})" tabindex="0" onkeydown="handleSelectKey(event, ${id})">
+                <span id="customSelectLabel_${id}">Choose content format...</span>
+                <svg class="custom-select-arrow" id="customSelectArrow_${id}" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </div>
+
+              <div id="customSelectMenu_${id}" class="custom-select-menu">
+                <div class="custom-option" data-value="YT Short" onclick="selectOption(${id}, 'YT Short', '🎬 YT Short')">
+                  <span>🎬 YT Short</span>
+                </div>
+                <div class="custom-option" data-value="YT Long" onclick="selectOption(${id}, 'YT Long', '📹 YT Long')">
+                  <span>📹 YT Long</span>
+                </div>
+                <div class="custom-option" data-value="Insta Reel" onclick="selectOption(${id}, 'Insta Reel', '📱 Insta Reel')">
+                  <span>📱 Insta Reel</span>
+                </div>
+                <div class="custom-option" data-value="Insta Post" onclick="selectOption(${id}, 'Insta Post', '📸 Insta Post')">
+                  <span>📸 Insta Post</span>
+                </div>
+                <div class="custom-option" data-value="Telegram Post" onclick="selectOption(${id}, 'Telegram Post', '✈️ Telegram Post')">
+                  <span>✈️ Telegram Post</span>
+                </div>
+                <div class="custom-option" data-value="Performance Video" onclick="selectOption(${id}, 'Performance Video', '⚡ Performance Video')">
+                  <span>⚡ Performance Video</span>
+                </div>
+                <div class="custom-option" data-value="Other" onclick="selectOption(${id}, 'Other', '✨ Other')">
+                  <span>✨ Other</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duration (MM:SS) -->
+          <div class="field" id="durationFieldGroup_${id}">
+            <label class="label">Duration <span class="req">*</span> <span class="opt" style="font-weight: normal; color: #64748b; font-size: 11px;">(MM:SS)</span></label>
+            <div class="dur-select-box">
+              <div class="dur-select-seg">
+                <select id="durMins_${id}" title="Minutes">
+                  ${getDurationOptions(59, 'min')}
+                </select>
+              </div>
+              <span class="dur-colon">:</span>
+              <div class="dur-select-seg">
+                <select id="durSecs_${id}" title="Seconds">
+                  ${getDurationOptions(59, 'sec')}
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specify Other Content Type (Hidden by default) -->
+        <div class="field" id="otherContentTypeField_${id}" style="display: none;">
+          <label for="otherContentType_${id}" class="label">Specify Content Format <span class="req">*</span></label>
+          <input type="text" id="otherContentType_${id}" placeholder="e.g. Podcast, Community Post, Webinar, Twitter Thread" oninput="onOtherTypeInput(${id})">
+        </div>
+
+        <!-- Row 2: Video/Post Date & Content Link (2 Columns) -->
+        <div class="form-row date-link-row" id="dateLinkRow_${id}">
+          <div class="field date-field" id="dateFieldGroup_${id}">
+            <label for="videoDate_${id}" class="label" id="dateFieldLabel_${id}">Video / Post Date <span class="req">*</span></label>
+            <input type="date" id="videoDate_${id}" required>
+          </div>
+
+          <div class="field link-field" id="linkFieldGroup_${id}">
+            <label for="contentLink_${id}" class="label" id="contentLinkLabel_${id}">Content Link <span class="req">*</span></label>
+            <input type="url" id="contentLink_${id}" placeholder="Paste link here..."
+              autocomplete="off"
+              onkeydown="handleLinkKeydown(event)"
+              oninput="handleLinkInput(this, ${id})"
+              onpaste="handleLinkPaste(event, ${id})"
+              onblur="verifyLinkDuplicate(this.value, ${id})">
+            <div id="linkDuplicateError_${id}" style="display: none; color: #ef4444; font-size: 11.5px; font-weight: 600; margin-top: 3px;">
+              Already submitted
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Slim Upload Bar (Only for Performance Video or Other) -->
+        <div class="field" id="uploadFieldGroup_${id}" style="display: none;">
+          <label class="label" id="uploadFileLabel_${id}">Or Upload Video File <span class="opt" style="font-weight: normal; color: #64748b; font-size: 11px;">(Either link or video file is required)</span></label>
+          <div class="upload-zone" onclick="document.getElementById('fileUploadInput_${id}').click()">
+            <input type="file" id="fileUploadInput_${id}" style="display: none;" accept="video/*,.mp4,.mov,.mkv,.webm"
+              onchange="handleFileSelection(event, ${id})">
+            <span class="upload-icon" id="uploadZoneIcon_${id}">📹</span>
+            <span class="upload-text" id="uploadZoneText_${id}">Tap to select video file</span>
+            <span class="upload-hint" id="uploadZoneHint_${id}">MP4, MOV, MKV, WebM</span>
+          </div>
+
+          <div id="selectedFileTag_${id}" class="file-tag">
+            <span id="selectedFileName_${id}" class="file-tag-name"></span>
+            <button type="button" class="file-tag-del" onclick="clearSelectedFile(${id})">&times;</button>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(cardEl);
+      setDateRangeRestrictions(id);
+      updateEntryBadgesAndRemoveButtons();
+
+      if (activeCardIds.length > 1) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // Helper: Remove an Entry Card
+    function removeEntryCard(id) {
+      if (activeCardIds.length <= 1) {
+        showBanner('At least one content entry is required.', 'warning');
+        return;
+      }
+
+      const card = document.getElementById(`entryCard_${id}`);
+      if (card) {
+        card.remove();
+      }
+
+      activeCardIds = activeCardIds.filter(cardId => cardId !== id);
+      delete cardSelectedFiles[id];
+      delete cardDuplicateStatus[id];
+
+      updateEntryBadgesAndRemoveButtons();
+    }
+
+    // Helper: Update card numbering and remove button visibility
+    function updateEntryBadgesAndRemoveButtons() {
+      const showRemove = activeCardIds.length > 1;
+      activeCardIds.forEach((id, index) => {
+        const badge = document.getElementById(`entryBadge_${id}`);
+        if (badge) badge.innerText = `#${index + 1}`;
+
+        const removeBtn = document.getElementById(`btnRemove_${id}`);
+        if (removeBtn) {
+          removeBtn.style.display = showRemove ? 'inline-flex' : 'none';
+        }
+      });
+    }
+
+    // Custom Select Dropdown Controller per Card
+    function toggleCustomSelect(id) {
+      const menu = document.getElementById(`customSelectMenu_${id}`);
+      const trigger = document.getElementById(`customSelectTrigger_${id}`);
+      if (!menu || !trigger) return;
+
+      const isOpen = menu.classList.contains('open');
+      closeAllCustomSelects();
+      if (!isOpen) {
+        menu.classList.add('open');
+        trigger.classList.add('active');
+      }
+    }
+
+    function closeCustomSelect(id) {
+      const menu = document.getElementById(`customSelectMenu_${id}`);
+      const trigger = document.getElementById(`customSelectTrigger_${id}`);
+      if (menu) menu.classList.remove('open');
+      if (trigger) trigger.classList.remove('active');
+    }
+
+    function closeAllCustomSelects() {
+      document.querySelectorAll('.custom-select-menu').forEach(menu => menu.classList.remove('open'));
+      document.querySelectorAll('.custom-select-trigger').forEach(trigger => trigger.classList.remove('active'));
+    }
+
+    function selectOption(id, value, displayText) {
+      const inputEl = document.getElementById(`contentType_${id}`);
+      const labelEl = document.getElementById(`customSelectLabel_${id}`);
+      const trigger = document.getElementById(`customSelectTrigger_${id}`);
+
+      if (inputEl) inputEl.value = value;
+      if (labelEl) labelEl.innerText = displayText;
+      if (trigger) trigger.classList.add('has-value');
+
+      const menu = document.getElementById(`customSelectMenu_${id}`);
+      if (menu) {
+        menu.querySelectorAll('.custom-option').forEach(opt => {
+          if (opt.getAttribute('data-value') === value) {
+            opt.classList.add('selected');
+          } else {
+            opt.classList.remove('selected');
+          }
+        });
+      }
+
+      closeCustomSelect(id);
+      onContentTypeChange(id);
+    }
+
+    function handleSelectKey(e, id) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        toggleCustomSelect(id);
+      } else if (e.key === 'Escape') {
+        closeCustomSelect(id);
+      }
+    }
+
+    // Global click and escape listener to close custom selects
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-select-wrap')) {
+        closeAllCustomSelects();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllCustomSelects();
+    });
+
+    // Dynamic Content Link Label & Conditional Duration & Upload & Other Type Handler per Card
+    function onContentTypeChange(id) {
+      const typeEl = document.getElementById(`contentType_${id}`);
+      if (!typeEl) return;
+      const type = typeEl.value;
+
+      const label = document.getElementById(`contentLinkLabel_${id}`);
+      const input = document.getElementById(`contentLink_${id}`);
+      const durationGroup = document.getElementById(`durationFieldGroup_${id}`);
+      const uploadGroup = document.getElementById(`uploadFieldGroup_${id}`);
+      const uploadLabel = document.getElementById(`uploadFileLabel_${id}`);
+      const uploadIcon = document.getElementById(`uploadZoneIcon_${id}`);
+      const uploadText = document.getElementById(`uploadZoneText_${id}`);
+      const uploadHint = document.getElementById(`uploadZoneHint_${id}`);
+      const fileInput = document.getElementById(`fileUploadInput_${id}`);
+      const otherGroup = document.getElementById(`otherContentTypeField_${id}`);
+
+      const isPost = (type === 'Insta Post' || type === 'Telegram Post');
+      const isOther = (type === 'Other');
+      const isPerfVideo = (type === 'Performance Video');
+      const allowsUpload = (isPerfVideo || isOther);
+
+      // 1. "Other" Content Type Handler
+      if (isOther) {
+        otherGroup.style.display = 'block';
+      } else {
+        otherGroup.style.display = 'none';
+        const otherInput = document.getElementById(`otherContentType_${id}`);
+        if (otherInput) otherInput.value = '';
+      }
+
+      // 2. Duration logic: Posts do not have duration
+      if (isPost) {
+        durationGroup.style.display = 'none';
+        document.getElementById(`durMins_${id}`).value = '00';
+        document.getElementById(`durSecs_${id}`).value = '00';
+      } else {
+        durationGroup.style.display = 'block';
+      }
+
+      // 3. Upload File Section: Performance Video (video only), Other (video & images only)
+      if (allowsUpload) {
+        uploadGroup.style.display = 'block';
+        if (isPerfVideo) {
+          fileInput.setAttribute('accept', 'video/*,.mp4,.mov,.mkv,.webm');
+          uploadIcon.innerText = '📹';
+          uploadText.innerText = 'Tap to select video file';
+          uploadHint.innerText = 'MP4, MOV, MKV, WebM (Videos only)';
+          uploadLabel.innerHTML = 'Or Upload Video File <span class="opt" style="font-weight: normal; color: #64748b; font-size: 12px;">(Either link or video file is required)</span>';
+        } else {
+          fileInput.setAttribute('accept', 'video/*,image/*,.mp4,.mov,.mkv,.webm,.jpg,.jpeg,.png,.webp');
+          uploadIcon.innerText = '🖼️';
+          uploadText.innerText = 'Tap to select video or image file';
+          uploadHint.innerText = 'MP4, MOV, WebM, JPG, PNG, WebP (Videos & Images only)';
+          uploadLabel.innerHTML = 'Or Upload Media File <span class="opt" style="font-weight: normal; color: #64748b; font-size: 12px;">(Either link or file is required)</span>';
+        }
+      } else {
+        uploadGroup.style.display = 'none';
+        clearSelectedFile(id);
+      }
+
+      // 4. Dynamic Link label & placeholder adjustments
+      if (isOther) {
+        const customName = (document.getElementById(`otherContentType_${id}`).value || '').trim();
+        const displayType = customName ? customName : 'Content';
+        label.innerHTML = displayType + ' Link <span class="opt" style="font-weight: normal; color: #64748b; font-size: 12px;">(Or upload file below)</span>';
+        input.placeholder = 'Paste ' + displayType.toLowerCase() + ' link here...';
+      } else if (isPerfVideo) {
+        label.innerHTML = 'Performance Video Link <span class="opt" style="font-weight: normal; color: #64748b; font-size: 12px;">(Or upload video file below)</span>';
+        input.placeholder = 'Paste link here...';
+      } else if (type) {
+        label.innerHTML = type + ' Link <span class="req">*</span>';
+        input.placeholder = 'Paste ' + type + ' link here...';
+      } else {
+        label.innerHTML = 'Content Link <span class="req">*</span>';
+        input.placeholder = 'Paste link here...';
+      }
+
+      // 5. Dynamic Date label adjustments
+      const dateLabel = document.getElementById(`dateFieldLabel_${id}`);
+      if (dateLabel) {
+        if (isPost) {
+          dateLabel.innerHTML = 'Post Date <span class="req">*</span>';
+        } else if (isOther) {
+          const customName = (document.getElementById(`otherContentType_${id}`).value || '').trim();
+          dateLabel.innerHTML = (customName ? customName : 'Publish') + ' Date <span class="req">*</span>';
+        } else if (type) {
+          dateLabel.innerHTML = 'Video Date <span class="req">*</span>';
+        } else {
+          dateLabel.innerHTML = 'Video / Post Date <span class="req">*</span>';
+        }
+      }
+    }
+
+    function onOtherTypeInput(id) {
+      const type = document.getElementById(`contentType_${id}`).value;
+      if (type === 'Other') {
+        const customName = document.getElementById(`otherContentType_${id}`).value.trim();
+        const displayType = customName ? customName : 'Content';
+        document.getElementById(`contentLinkLabel_${id}`).innerHTML = displayType + ' Link <span class="opt" style="font-weight: normal; color: #64748b; font-size: 12px;">(Or upload file below)</span>';
+        document.getElementById(`contentLink_${id}`).placeholder = 'Paste ' + displayType.toLowerCase() + ' link here...';
+        const dateLabel = document.getElementById(`dateFieldLabel_${id}`);
+        if (dateLabel) {
+          dateLabel.innerHTML = (customName ? customName : 'Publish') + ' Date <span class="req">*</span>';
+        }
+      }
+    }
+
+    // Link Input Sanitizers
+    function handleLinkKeydown(e) {
+      if (e.key === ' ' || e.key === ',') {
+        e.preventDefault();
+      }
+    }
+
+    function handleLinkInput(input, id) {
+      if (/[\s,;]/.test(input.value)) {
+        input.value = input.value.replace(/[\s,;]+/g, '');
+      }
+      const errEl = document.getElementById(`linkDuplicateError_${id}`);
+      if (errEl) errEl.style.display = 'none';
+      input.style.borderColor = '';
+      cardDuplicateStatus[id] = false;
+    }
+
+    function handleLinkPaste(e, id) {
+      const pasteText = (e.clipboardData || window.clipboardData).getData('text') || '';
+      if (/[\s,;\n]/.test(pasteText.trim()) || (pasteText.match(/https?:\/\//gi) || []).length > 1) {
+        e.preventDefault();
+        const tokens = pasteText.trim().split(/[\s,;\n]+/).filter(Boolean);
+        if (tokens.length > 0) {
+          const firstClean = tokens[0].replace(/,/g, '');
+          document.getElementById(`contentLink_${id}`).value = firstClean;
+          showBanner('Only a single link is allowed. Spaces and extra links were removed.', 'warning');
+        }
+      }
+      setTimeout(() => {
+        const val = document.getElementById(`contentLink_${id}`).value;
+        if (val && val.trim().length > 10) {
+          verifyLinkDuplicate(val, id);
+        }
+      }, 150);
+    }
+
+    function getTargetEndpoint() {
+      const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzk7wOBVzmjGFBerF-xc8gdxr9aVYHsFalOeojC-Xok2GLNAp5nmgckQ_5FMydbf9BlRA/exec";
+      if (window.location.port === '5000') {
+        return '/api/submit';
+      }
+      return WEB_APP_URL;
+    }
+
+    function normalizeContentUrl(url) {
+      if (!url) return '';
+      let raw = String(url).trim();
+      if (!raw) return '';
+      if (!/^https?:\/\//i.test(raw)) {
+        raw = 'https://' + raw.replace(/^\/+/, '');
+      }
+
+      const m = raw.match(/^https?:\/\/([^\/?#]+)([^?#]*)(\?[^#]*)?(#.*)?$/i);
+      if (!m) {
+        return raw.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+      }
+
+      const host = (m[1] || '').toLowerCase().replace(/^www\./, '').replace(/^m\./, '');
+      const path = (m[2] || '').replace(/\/+$/, '');
+      const queryStr = m[3] ? m[3].slice(1) : '';
+
+      const queryMap = {};
+      const keptPairs = [];
+      const trackingKeys = {
+        si: true, feature: true, igsh: true, igshid: true, fbclid: true,
+        gclid: true, mc_cid: true, mc_eid: true, ref: true, ref_src: true,
+        ref_url: true, pp: true, app: true, usp: true, single: true, embed: true
+      };
+      if (queryStr) {
+        const parts = queryStr.split('&');
+        for (let i = 0; i < parts.length; i++) {
+          if (!parts[i]) continue;
+          const eqIdx = parts[i].indexOf('=');
+          const k = (eqIdx >= 0 ? parts[i].slice(0, eqIdx) : parts[i]).toLowerCase();
+          const v = eqIdx >= 0 ? parts[i].slice(eqIdx + 1) : '';
+          if (!k) continue;
+          if (!Object.prototype.hasOwnProperty.call(queryMap, k)) {
+            queryMap[k] = v;
+          }
+          if (k.indexOf('utm_') === 0 || trackingKeys[k]) continue;
+          keptPairs.push(k + (eqIdx >= 0 ? ('=' + v) : ''));
+        }
+      }
+
+      if (host === 'youtu.be') {
+        const ytId = path.replace(/^\/+/, '').split('/')[0];
+        if (ytId) return 'yt:' + ytId;
+      }
+      if (host === 'youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
+        const pathMatch = path.match(/^\/(?:shorts|live|embed|v)\/([^\/?#]+)/i);
+        if (pathMatch && pathMatch[1]) {
+          return 'yt:' + pathMatch[1];
+        }
+        if (path.toLowerCase() === '/watch' && queryMap['v']) {
+          return 'yt:' + queryMap['v'];
+        }
+      }
+
+      if (host === 'instagram.com' || host === 'instagr.am') {
+        const igMatch = path.match(/^\/(reel|reels|p|tv)\/([^\/?#]+)/i);
+        if (igMatch) {
+          const kind = igMatch[1].toLowerCase() === 'reels' ? 'reel' : igMatch[1].toLowerCase();
+          return 'instagram.com/' + kind + '/' + igMatch[2];
+        }
+        return 'instagram.com' + path.toLowerCase();
+      }
+
+      if (host === 't.me' || host === 'telegram.me' || host === 'telegram.dog') {
+        return 't.me' + path.toLowerCase();
+      }
+
+      keptPairs.sort();
+      return host + path.toLowerCase() + (keptPairs.length ? ('?' + keptPairs.join('&')) : '');
+    }
+
+    async function verifyLinkDuplicate(val, id) {
+      const errEl = document.getElementById(`linkDuplicateError_${id}`);
+      const inputEl = document.getElementById(`contentLink_${id}`);
+      if (!val || !val.trim()) {
+        cardDuplicateStatus[id] = false;
+        if (errEl) errEl.style.display = 'none';
+        if (inputEl) inputEl.style.borderColor = '';
+        return false;
+      }
+
+      let cleanLink = val.trim();
+      if (!/^https?:\/\//i.test(cleanLink)) {
+        cleanLink = 'https://' + cleanLink;
+      }
+      const normCleanLink = normalizeContentUrl(cleanLink);
+
+      // Check within other active cards first
+      for (const otherId of activeCardIds) {
+        if (otherId !== id) {
+          const otherInput = document.getElementById(`contentLink_${otherId}`);
+          if (otherInput && otherInput.value.trim()) {
+            let otherClean = otherInput.value.trim();
+            if (!/^https?:\/\//i.test(otherClean)) otherClean = 'https://' + otherClean;
+            if (normalizeContentUrl(otherClean) === normCleanLink) {
+              cardDuplicateStatus[id] = true;
+              if (errEl) {
+                errEl.innerText = 'Duplicate link entered in another entry';
+                errEl.style.display = 'block';
+              }
+              if (inputEl) inputEl.style.borderColor = '#ef4444';
+              return true;
+            }
+          }
+        }
+      }
+
+      // Pre-validate URL syntax before calling backend
+      try {
+        const u = new URL(cleanLink);
+        if (!u.hostname || !u.hostname.includes('.')) {
+          return false;
+        }
+      } catch (e) {
+        return false;
+      }
+
+      try {
+        const targetEndpoint = getTargetEndpoint();
+        const resp = await fetch(targetEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          body: JSON.stringify({
+            action: 'checkDuplicateLink',
+            link: cleanLink
+          })
+        });
+        const result = await resp.json();
+        if (result && result.exists) {
+          cardDuplicateStatus[id] = true;
+          if (errEl) {
+            errEl.innerText = 'Already submitted';
+            errEl.style.display = 'block';
+          }
+          if (inputEl) inputEl.style.borderColor = '#ef4444';
+          return true;
+        } else {
+          cardDuplicateStatus[id] = false;
+          if (errEl) errEl.style.display = 'none';
+          if (inputEl) inputEl.style.borderColor = '';
+          return false;
+        }
+      } catch (err) {
+        console.warn('Duplicate check warning:', err);
+        return false;
+      }
+    }
+
+    // Helper: Determine minimum allowed submission date
+    // Special extension: Till 10 Dec 2026 (2026-12-10 23:59:59 IST), dates back to 1 Nov 2026 are accepted.
+    function getAllowedDateRange() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const todayStr = `${yyyy}-${mm}-${dd}`;
+
+      // 10 Dec 2026 end-of-day IST deadline
+      const specialDeadline = new Date('2026-12-10T23:59:59+05:30');
+      const isSpecialActive = now <= specialDeadline;
+
+      let minDateStr;
+      let minDateDescription;
+
+      if (isSpecialActive) {
+        minDateStr = '2026-11-01';
+        minDateDescription = '1 Nov 2026';
+      } else {
+        const past10 = new Date(now);
+        past10.setDate(now.getDate() - 10);
+        const pastY = past10.getFullYear();
+        const pastM = String(past10.getMonth() + 1).padStart(2, '0');
+        const pastD = String(past10.getDate()).padStart(2, '0');
+        minDateStr = `${pastY}-${pastM}-${pastD}`;
+        minDateDescription = '10 days';
+      }
+
+      return {
+        todayStr: todayStr,
+        minDateStr: minDateStr,
+        minDateDescription: minDateDescription,
+        isSpecialActive: isSpecialActive
+      };
+    }
+
+    // Restrict Date Input for a specific card
+    function setDateRangeRestrictions(id) {
+      const { todayStr, minDateStr } = getAllowedDateRange();
+      const dateEl = document.getElementById(`videoDate_${id}`);
+      if (dateEl) {
+        dateEl.max = todayStr;
+        dateEl.min = minDateStr;
+      }
+    }
+
+    // File selection per card
+    function handleFileSelection(e, id) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const currentType = document.getElementById(`contentType_${id}`).value;
+      const isVid = file.type.startsWith('video/') || /\.(mp4|mov|mkv|webm|avi|m4v|3gp|flv)$/i.test(file.name);
+      const isImg = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|svg)$/i.test(file.name);
+
+      if (currentType === 'Performance Video') {
+        if (!isVid) {
+          showBanner('Please select a valid video file (MP4, MOV, MKV, WebM). Images are not allowed for Performance Video.', 'error');
+          clearSelectedFile(id);
+          return;
+        }
+      } else {
+        if (!isVid && !isImg) {
+          showBanner('Please select a valid video or image file (MP4, MOV, JPG, PNG, WebP).', 'error');
+          clearSelectedFile(id);
+          return;
+        }
+      }
+
+      cardSelectedFiles[id] = file;
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(1) + ' MB';
+
+      const tag = document.getElementById(`selectedFileTag_${id}`);
+      const nameEl = document.getElementById(`selectedFileName_${id}`);
+      nameEl.innerText = file.name + ' (' + sizeMB + ')';
+      tag.classList.add('active');
+
+      if (isVid) {
+        autoDetectVideoDuration(file, id);
+      }
+    }
+
+    function autoDetectVideoDuration(file, id) {
+      try {
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        const objectUrl = URL.createObjectURL(file);
+        video.src = objectUrl;
+
+        video.onloadedmetadata = function () {
+          URL.revokeObjectURL(objectUrl);
+          const totalSec = Math.round(video.duration);
+          if (!isNaN(totalSec) && totalSec > 0) {
+            const minutes = Math.floor(totalSec / 60);
+            const seconds = totalSec % 60;
+
+            const pad = (n) => String(n).padStart(2, '0');
+            const mEl = document.getElementById(`durMins_${id}`);
+            const sEl = document.getElementById(`durSecs_${id}`);
+
+            if (mEl && sEl) {
+              mEl.value = pad(Math.min(minutes, 59));
+              sEl.value = pad(seconds);
+
+              const card = document.getElementById(`entryCard_${id}`);
+              if (card) {
+                const selects = card.querySelectorAll('.dur-select-seg select');
+                selects.forEach(sel => {
+                  sel.style.borderColor = '#10b981';
+                  sel.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.2)';
+                });
+                setTimeout(() => {
+                  selects.forEach(sel => {
+                    sel.style.borderColor = '';
+                    sel.style.boxShadow = '';
+                  });
+                }, 1400);
+              }
+            }
+          }
+        };
+
+        video.onerror = function () {
+          URL.revokeObjectURL(objectUrl);
+        };
+      } catch (err) {
+        console.warn('Auto-detect duration error:', err);
+      }
+    }
+
+    function clearSelectedFile(id) {
+      cardSelectedFiles[id] = null;
+      const fileInput = document.getElementById(`fileUploadInput_${id}`);
+      if (fileInput) fileInput.value = '';
+      const tag = document.getElementById(`selectedFileTag_${id}`);
+      if (tag) tag.classList.remove('active');
+    }
+
+    // Modal & Timer Controls
+    let timerInterval = null;
+    let uploadStartTime = null;
+
+    function startTimer() {
+      uploadStartTime = Date.now();
+      updateTimerDisplay();
+      timerInterval = setInterval(updateTimerDisplay, 1000);
+    }
+
+    function updateTimerDisplay() {
+      if (!uploadStartTime) return;
+      const elapsedSec = Math.floor((Date.now() - uploadStartTime) / 1000);
+      const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+      const secs = String(elapsedSec % 60).padStart(2, '0');
+      const timeStr = '⏱ ' + mins + ':' + secs;
+      const tEl = document.getElementById('modalTimer');
+      if (tEl) tEl.innerText = timeStr;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function preventTabClose(e) {
+      e.preventDefault();
+      e.returnValue = 'Upload in progress! Please do not close or leave this page.';
+      return e.returnValue;
+    }
+
+    function showUploadModal(title, hasProgress) {
+      const modal = document.getElementById('uploadModal');
+      const spinner = document.getElementById('modalSpinner');
+      const checkIcon = document.getElementById('modalCheckIcon');
+      const badge = document.getElementById('modalIcon');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSub = document.getElementById('modalSubtitle');
+      const pWrap = document.getElementById('modalProgressWrap');
+      const fill = document.getElementById('modalProgressBarFill');
+      const pct = document.getElementById('modalPercent');
+      const timer = document.getElementById('modalTimer');
+      const btnDone = document.getElementById('btnModalDone');
+
+      badge.className = 'modal-icon-badge';
+      spinner.style.display = 'block';
+      checkIcon.style.display = 'none';
+
+      modalTitle.innerText = title || 'Submitting...';
+      modalSub.innerText = 'Please keep this window open';
+
+      pWrap.style.display = 'block';
+      if (hasProgress) {
+        fill.style.width = '0%';
+        fill.classList.remove('indeterminate');
+        pct.innerText = '0%';
+        timer.innerText = '⏱ 00:00';
+      } else {
+        fill.style.width = '100%';
+        fill.classList.add('indeterminate');
+        pct.innerText = '';
+        timer.innerText = '';
+      }
+
+      btnDone.style.display = 'none';
+      modal.classList.add('active');
+    }
+
+    function setModalSuccess(count) {
+      stopTimer();
+      window.removeEventListener('beforeunload', preventTabClose);
+
+      const spinner = document.getElementById('modalSpinner');
+      const checkIcon = document.getElementById('modalCheckIcon');
+      const badge = document.getElementById('modalIcon');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSub = document.getElementById('modalSubtitle');
+      const pWrap = document.getElementById('modalProgressWrap');
+      const btnDone = document.getElementById('btnModalDone');
+
+      badge.className = 'modal-icon-badge success';
+      spinner.style.display = 'none';
+      checkIcon.style.display = 'block';
+
+      modalTitle.innerText = 'Submitted Successfully!';
+      modalSub.innerText = count > 1
+        ? `All ${count} content entries have been recorded.`
+        : 'Your entry has been recorded.';
+      pWrap.style.display = 'none';
+      btnDone.style.display = 'block';
+    }
+
+    function closeModalAndReset() {
+      document.getElementById('uploadModal').classList.remove('active');
+      resetForm();
+    }
+
+    function getFormattedDuration(contentType, id) {
+      const isPost = (contentType === 'Insta Post' || contentType === 'Telegram Post');
+      if (isPost) return '-';
+
+      const m = document.getElementById(`durMins_${id}`).value || '00';
+      const s = document.getElementById(`durSecs_${id}`).value || '00';
+
+      if (m === '00' && s === '00') {
+        return '';
+      }
+      return `${m}:${s}`;
+    }
+
+    // Comprehensive Form Submission Handler for Multiple Entries
+    async function handleFormSubmit(event) {
+      if (event) event.preventDefault();
+      if (isSubmitting) return;
+
+      const btn = document.getElementById('btnSubmit');
+      isSubmitting = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Validating...';
+      }
+
+      function releaseSubmitLock(errMsg, focusId) {
+        isSubmitting = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'Submit Content';
+        }
+        if (errMsg) showBanner(errMsg, 'error');
+        if (focusId) {
+          const el = document.getElementById(focusId);
+          if (el) el.focus();
+        }
+      }
+
+      // 1. Validate Testbook Coupon Code
+      const couponCode = document.getElementById('couponCode').value.trim().toUpperCase();
+      if (!couponCode) {
+        releaseSubmitLock('Please enter your Testbook Coupon Code.', 'couponCode');
+        return;
+      }
+
+      const productType = document.querySelector('input[name="productType"]:checked').value;
+
+      if (activeCardIds.length === 0) {
+        releaseSubmitLock('Please add at least one content entry.');
+        return;
+      }
+
+      // 2. Validate all active content entry cards
+      const collectedEntries = [];
+      const { todayStr, minDateStr, minDateDescription, isSpecialActive } = getAllowedDateRange();
+
+      for (let i = 0; i < activeCardIds.length; i++) {
+        const id = activeCardIds[i];
+        const entryNum = i + 1;
+        const rawContentType = (document.getElementById(`contentType_${id}`).value || '').trim();
+
+        if (!rawContentType) {
+          releaseSubmitLock(`Entry #${entryNum}: Please select a Content Type.`);
+          return;
+        }
+
+        let contentType = rawContentType;
+        const isPost = (rawContentType === 'Insta Post' || rawContentType === 'Telegram Post');
+        const isOther = (rawContentType === 'Other');
+        const allowsUpload = (rawContentType === 'Performance Video' || rawContentType === 'Other');
+
+        if (isOther) {
+          const otherFormat = document.getElementById(`otherContentType_${id}`).value.trim();
+          if (!otherFormat) {
+            releaseSubmitLock(`Entry #${entryNum}: Please specify the content format for "Other".`, `otherContentType_${id}`);
+            return;
+          }
+          contentType = 'Other: ' + otherFormat;
+        }
+
+        // Duration validation
+        let durationVal = '';
+        if (isPost) {
+          durationVal = '-';
+        } else if (isOther) {
+          const dur = getFormattedDuration(rawContentType, id);
+          durationVal = dur ? dur : '-';
+        } else {
+          durationVal = getFormattedDuration(rawContentType, id);
+          if (!durationVal) {
+            releaseSubmitLock(`Entry #${entryNum}: Please select the duration for ${contentType} (min / sec).`, `durMins_${id}`);
+            return;
+          }
+        }
+
+        // Date validation
+        const videoDate = (document.getElementById(`videoDate_${id}`).value || '').trim();
+        const dateName = isPost ? 'Post Date' : (isOther ? 'Publish Date' : 'Video Date');
+        if (!videoDate) {
+          releaseSubmitLock(`Entry #${entryNum}: Please select the ${dateName}.`, `videoDate_${id}`);
+          return;
+        }
+
+        if (videoDate > todayStr) {
+          releaseSubmitLock(`Entry #${entryNum}: Future date is not allowed for ${dateName}.`, `videoDate_${id}`);
+          return;
+        }
+
+        if (videoDate < minDateStr) {
+          const limitMsg = isSpecialActive
+            ? `Date cannot be earlier than ${minDateDescription}`
+            : 'Date cannot be older than 10 days';
+          releaseSubmitLock(`Entry #${entryNum}: ${limitMsg} for ${dateName}.`, `videoDate_${id}`);
+          return;
+        }
+
+        // Link & Upload validation
+        let singleLink = document.getElementById(`contentLink_${id}`).value.trim();
+        const hasFile = Boolean(cardSelectedFiles[id]);
+
+        if (allowsUpload) {
+          if (!singleLink && !hasFile) {
+            releaseSubmitLock(`Entry #${entryNum}: Either ${contentType} link OR file upload is required.`);
+            return;
+          }
+        } else {
+          if (!singleLink) {
+            releaseSubmitLock(`Entry #${entryNum}: Please provide the ${contentType} link.`, `contentLink_${id}`);
+            return;
+          }
+        }
+
+        if (singleLink) {
+          if (/[\s,;]/.test(singleLink)) {
+            releaseSubmitLock(`Entry #${entryNum}: Only a single link is allowed. Spaces and commas are not permitted.`, `contentLink_${id}`);
+            return;
+          }
+
+          const protocolCount = (singleLink.match(/https?:\/\//gi) || []).length;
+          const wwwCount = (singleLink.match(/www\./gi) || []).length;
+          if (protocolCount > 1 || wwwCount > 1) {
+            releaseSubmitLock(`Entry #${entryNum}: Multiple links detected! Please enter only 1 link per entry.`, `contentLink_${id}`);
+            return;
+          }
+
+          if (!/^https?:\/\//i.test(singleLink)) {
+            singleLink = 'https://' + singleLink;
+          }
+
+          try {
+            const parsedUrl = new URL(singleLink);
+            if (!parsedUrl.hostname || !parsedUrl.hostname.includes('.')) {
+              throw new Error('Invalid host');
+            }
+          } catch (e) {
+            releaseSubmitLock(`Entry #${entryNum}: Please enter a valid web link.`, `contentLink_${id}`);
+            return;
+          }
+
+          if (cardDuplicateStatus[id]) {
+            releaseSubmitLock(`Entry #${entryNum}: Already submitted link detected.`, `contentLink_${id}`);
+            return;
+          }
+
+          const isDup = await verifyLinkDuplicate(singleLink, id);
+          if (isDup) {
+            releaseSubmitLock(`Entry #${entryNum}: Already submitted link detected.`, `contentLink_${id}`);
+            return;
+          }
+        }
+
+        collectedEntries.push({
+          id: id,
+          entryNum: entryNum,
+          contentType: contentType,
+          rawContentType: rawContentType,
+          duration: durationVal,
+          videoDate: videoDate,
+          contentLink: singleLink,
+          links: singleLink ? [singleLink] : [],
+          file: cardSelectedFiles[id] || null,
+          driveFileId: null
+        });
+      }
+
+      // Check cross-entry duplicate links among collected entries
+      const linkMap = new Set();
+      for (const entry of collectedEntries) {
+        if (entry.contentLink) {
+          const norm = normalizeContentUrl(entry.contentLink);
+          if (linkMap.has(norm)) {
+            cardDuplicateStatus[entry.id] = true;
+            const dupErrEl = document.getElementById(`linkDuplicateError_${entry.id}`);
+            const dupInputEl = document.getElementById(`contentLink_${entry.id}`);
+            if (dupErrEl) {
+              dupErrEl.innerText = 'Duplicate link entered in another entry';
+              dupErrEl.style.display = 'block';
+            }
+            if (dupInputEl) dupInputEl.style.borderColor = '#ef4444';
+            releaseSubmitLock(`Entry #${entry.entryNum}: Duplicate link detected between entries in this submission.`, `contentLink_${entry.id}`);
+            return;
+          }
+          linkMap.add(norm);
+        }
+      }
+
+      if (btn) btn.innerText = 'Submitting...';
+      document.getElementById('statusBanner').style.display = 'none';
+
+      const targetEndpoint = getTargetEndpoint();
+      const filesToUpload = collectedEntries.filter(e => Boolean(e.file));
+      const hasFiles = filesToUpload.length > 0;
+
+      showUploadModal(hasFiles ? 'Uploading media...' : 'Submitting...', hasFiles);
+
+      const modalProgressBarFill = document.getElementById('modalProgressBarFill');
+      const modalPercent = document.getElementById('modalPercent');
+      const modalTitle = document.getElementById('modalTitle');
+
+      startTimer();
+      window.addEventListener('beforeunload', preventTabClose);
+
+      try {
+        // STEP 1: Upload any files sequentially via Direct Resumable Upload
+        if (hasFiles) {
+          const clientOrigin = (window.location.origin && window.location.origin !== 'null')
+            ? window.location.origin
+            : 'http://127.0.0.1:5500';
+
+          for (let fIdx = 0; fIdx < filesToUpload.length; fIdx++) {
+            const entryItem = filesToUpload[fIdx];
+            const currentFile = entryItem.file;
+
+            modalTitle.innerText = filesToUpload.length > 1
+              ? `Uploading file ${fIdx + 1} of ${filesToUpload.length}...`
+              : 'Uploading video...';
+
+            const sessionResp = await fetch(targetEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              redirect: 'follow',
+              body: JSON.stringify({
+                action: 'getUploadSession',
+                origin: clientOrigin,
+                couponCode: couponCode,
+                fileName: currentFile.name,
+                fileSize: currentFile.size,
+                mimeType: currentFile.type || 'video/mp4',
+                productType: productType,
+                contentType: entryItem.contentType
+              })
+            });
+
+            const sessionData = await sessionResp.json();
+            if (!sessionData || !sessionData.success || !sessionData.sessionUrl) {
+              console.error('Upload session error:', sessionData);
+              throw new Error(`Unable to prepare video upload for Entry #${entryItem.entryNum}. Please try again.`);
+            }
+
+            // Stream binary data directly to Google Drive
+            await new Promise((resolve, reject) => {
+              const xhr = new XMLHttpRequest();
+              xhr.open('PUT', sessionData.sessionUrl, true);
+              xhr.setRequestHeader('Content-Type', currentFile.type || 'video/mp4');
+
+              xhr.upload.onprogress = function (evt) {
+                if (evt.lengthComputable) {
+                  const pct = Math.round((evt.loaded / evt.total) * 100);
+                  modalProgressBarFill.style.width = pct + '%';
+                  modalPercent.innerText = pct + '%';
+                }
+              };
+
+              xhr.onload = function () {
+                if (xhr.status === 200 || xhr.status === 201) {
+                  try {
+                    const driveFileObj = JSON.parse(xhr.responseText);
+                    entryItem.driveFileId = driveFileObj.id;
+                    resolve(driveFileObj);
+                  } catch (e) {
+                    resolve({});
+                  }
+                } else {
+                  reject(new Error(`Upload failed for Entry #${entryItem.entryNum} with status ` + xhr.status));
+                }
+              };
+
+              xhr.onerror = function () {
+                reject(new Error('Network connection interrupted during file upload.'));
+              };
+
+              xhr.send(currentFile);
+            });
+          }
+        }
+
+        // STEP 2: Record Multi-Entry Submission into Google Sheet
+        modalTitle.innerText = 'Saving entries...';
+        modalProgressBarFill.style.width = '100%';
+        modalProgressBarFill.classList.add('indeterminate');
+
+        const payloadEntries = collectedEntries.map(e => ({
+          contentType: e.contentType,
+          duration: e.duration,
+          videoDate: e.videoDate,
+          contentLink: e.contentLink,
+          links: e.links,
+          driveFileId: e.driveFileId,
+          fileName: e.file ? e.file.name : null,
+          fileSize: e.file ? (e.file.size / (1024 * 1024)).toFixed(1) + ' MB' : null
+        }));
+
+        const firstEntry = payloadEntries[0] || {};
+
+        const saveResp = await fetch(targetEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          body: JSON.stringify({
+            action: 'saveSubmission',
+            couponCode: couponCode,
+            productType: productType,
+            entries: payloadEntries,
+            // Fallback for single-entry endpoints:
+            contentType: firstEntry.contentType,
+            duration: firstEntry.duration,
+            videoDate: firstEntry.videoDate,
+            contentLink: firstEntry.contentLink,
+            links: firstEntry.links,
+            driveFileId: firstEntry.driveFileId,
+            fileName: firstEntry.fileName,
+            fileSize: firstEntry.fileSize
+          })
+        });
+
+        const saveResult = await saveResp.json();
+
+        if (saveResult && saveResult.success) {
+          setModalSuccess(payloadEntries.length);
+        } else {
+          stopTimer();
+          window.removeEventListener('beforeunload', preventTabClose);
+          document.getElementById('uploadModal').classList.remove('active');
+          if (saveResult && saveResult.error) console.error('Submission error:', saveResult.error);
+          const errText = (saveResult && saveResult.error && saveResult.error.includes('Already submitted'))
+            ? saveResult.error
+            : 'Unable to submit right now. Please try again.';
+          showBanner(errText, 'error');
+        }
+
+      } catch (err) {
+        stopTimer();
+        window.removeEventListener('beforeunload', preventTabClose);
+        document.getElementById('uploadModal').classList.remove('active');
+        console.error('Submission exception:', err);
+        const errText = err && err.message && err.message.includes('Already submitted')
+          ? err.message
+          : 'Something went wrong while submitting. Please try again.';
+        showBanner(errText, 'error');
+      } finally {
+        isSubmitting = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'Submit Content';
+        }
+      }
+    }
+
+    function showBanner(msg, type) {
+      const banner = document.getElementById('statusBanner');
+      banner.className = 'banner ' + type;
+      banner.style.display = 'block';
+      banner.innerText = msg;
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetForm() {
+      document.getElementById('submissionForm').reset();
+      document.getElementById('couponCode').value = '';
+      document.getElementById('entriesContainer').innerHTML = '';
+      activeCardIds = [];
+      for (const k in cardSelectedFiles) delete cardSelectedFiles[k];
+      for (const k in cardDuplicateStatus) delete cardDuplicateStatus[k];
+      cardIdCounter = 0;
+      isSubmitting = false;
+      document.getElementById('statusBanner').style.display = 'none';
+
+      // Re-initialize with 1 fresh card
+      addEntryCard();
+    }
+
+    // =========================================================================
+    // PORTAL NOTICES CONFIGURATION
+    // Add, edit, or disable notices here. Set active: false to hide a notice,
+    // or set expiresAt: 'YYYY-MM-DD' to auto-hide it after that date.
+    // Supported types: 'info', 'warning', 'success', 'danger'
+    // =========================================================================
+    const PORTAL_NOTICES = [
+      {
+        active: true,
+        type: 'danger',
+        tag: 'Important',
+        title: 'Pending Payment (July–October 2026):',
+        message: 'If any payment for July–October 2026 is pending, partially or fully, please submit your details using this form: <a href="https://docs.google.com/forms/d/e/1FAIpQLSeBZ53RO9bAp-T1dqxeL2e9pvAFtJP_eI1J2wQn0mPvT3SIzw/viewform" target="_blank" rel="noopener noreferrer" class="notice-action-link">Submit Pending Payment Form &rarr;</a>',
+        expiresAt: ''
+      },
+      {
+        active: true,
+        type: 'warning',
+        tag: 'Important',
+        title: 'Payment Policy:',
+        message: 'Payments will be processed <strong>only for content submitted through this portal</strong>.',
+        expiresAt: ''
+      },
+      {
+        active: true,
+        type: 'info',
+        tag: 'Guide',
+        title: 'Multi-Entry Submission:',
+        message: 'You can add multiple content links or video files for the same coupon code in a single submission using "+ Add Another Content Entry".',
+        expiresAt: ''
+      }
+    ];
+
+    function renderPortalNotices() {
+      const box = document.getElementById('portalNoticesBox');
+      const countPill = document.getElementById('noticesCountPill');
+      const modalList = document.getElementById('noticesModalList');
+      const modalCountPill = document.getElementById('noticesModalCountPill');
+      const badges = [
+        document.getElementById('topbarNoticesBadge'),
+        document.getElementById('desktopNoticesBadge')
+      ].filter(Boolean);
+
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const todayStr = `${yyyy}-${mm}-${dd}`;
+
+      const activeNotices = PORTAL_NOTICES.filter(n => {
+        if (!n || n.active === false) return false;
+        if (n.expiresAt && todayStr > n.expiresAt) return false;
+        return true;
+      });
+
+      badges.forEach(b => {
+        b.textContent = activeNotices.length > 0 ? activeNotices.length : '';
+        b.classList.toggle('has-notices', activeNotices.length > 0);
+      });
+
+      if (activeNotices.length === 0) {
+        if (box) box.style.display = 'none';
+        if (modalList) {
+          modalList.innerHTML = '<div style="font-size:13px;color:var(--color-slate-500);padding:8px 0;">No active notices right now.</div>';
+        }
+        if (modalCountPill) modalCountPill.innerText = '0';
+        return;
+      }
+
+      if (countPill) countPill.innerText = activeNotices.length;
+      if (modalCountPill) modalCountPill.innerText = activeNotices.length;
+
+      const hasUrgent = activeNotices.some(n => n.type === 'danger');
+      const noticesHtml = activeNotices.map(n => {
+        const typeClass = (n.type === 'warning' || n.type === 'success' || n.type === 'danger') ? `is-${n.type}` : 'is-info';
+        const tagHtml = n.tag ? `<span class="notice-tag">${n.tag}</span>` : '';
+        const titleHtml = n.title ? `<strong>${n.title}</strong> ` : '';
+        return `
+          <div class="notice-card-item ${typeClass}">
+            ${tagHtml}
+            <div class="notice-item-body">${titleHtml}${n.message || ''}</div>
+          </div>
+        `;
+      }).join('');
+
+      if (modalList) modalList.innerHTML = noticesHtml;
+
+      if (box) {
+        box.classList.toggle('has-urgent', hasUrgent);
+        box.style.display = 'flex';
+      }
+    }
+
+    function openNoticesModal() {
+      const modal = document.getElementById('noticesModal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeNoticesModal() {
+      const modal = document.getElementById('noticesModal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNoticesModal();
+    });
+
+    function updateNoticeBannerVisibility() {
+      const noticeEl = document.getElementById('submissionWindowNotice');
+      if (!noticeEl) return;
+      const { isSpecialActive } = getAllowedDateRange();
+      noticeEl.classList.toggle('visible', isSpecialActive);
+    }
+
+    // Initialize state on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateNoticeBannerVisibility();
+      renderPortalNotices();
+      resetForm();
+    });
+  </script>
+  <!-- Clean Minimal Upload & Submission Modal -->
+  <div id="uploadModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div id="modalIcon" class="modal-icon-badge">
+        <div class="spinner" id="modalSpinner"></div>
+        <span id="modalCheckIcon" style="display: none; font-size: 26px; color: #16a34a; font-weight: bold;">✓</span>
+      </div>
+
+      <h3 id="modalTitle" class="modal-title">Submitting...</h3>
+      <p id="modalSubtitle" class="modal-subtitle">Please keep this window open</p>
+
+      <div id="modalProgressWrap" class="modal-progress-wrap">
+        <div class="modal-progress-track">
+          <div id="modalProgressBarFill" class="modal-progress-fill"></div>
+        </div>
+        <div class="modal-progress-meta">
+          <span id="modalTimer" class="timer-text">⏱ 00:00</span>
+          <span id="modalPercent" class="percent-text">0%</span>
+        </div>
+      </div>
+
+      <button type="button" id="btnModalDone" class="btn-modal-done" onclick="closeModalAndReset()">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- Notices Modal (Mobile Topbar Bell) -->
+  <div id="noticesModal" class="modal-backdrop" onclick="if(event.target === this) closeNoticesModal()">
+    <div class="modal-card notices-modal-card">
+      <div class="notices-modal-head">
+        <div class="notices-panel-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Notices</span>
+          <span id="noticesModalCountPill" class="notices-count-pill">0</span>
+        </div>
+        <button type="button" class="notices-modal-close" onclick="closeNoticesModal()"
+          aria-label="Close notices">&times;</button>
+      </div>
+      <div id="noticesModalList" class="notices-list"></div>
+    </div>
+  </div>
+  <script src="dashboard/assets/js/modules/portal-sidebar.js"></script>
+</body>
+
+</html>

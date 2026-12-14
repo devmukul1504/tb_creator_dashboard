@@ -1,0 +1,94 @@
+# ==========================================
+# Credentials & Sensitive Secrets
+# ==========================================
+token.json
+credentials.json
+client_secret*.json
+service_account*.json
+secrets.json
+*.pem
+*.key
+*.secret
+*.env
+*.env.*
+.env*
+
+# ==========================================
+# Python Backend & Virtual Environments
+# ==========================================
+server.py
+*.py
+*.py[cod]
+__pycache__/
+.venv/
+env/
+venv/
+ENV/
+build/
+dist/
+
+# ==========================================
+# Google Apps Script & Backend Files
+# ==========================================
+Code.gs
+*.gs
+**/*.gs
+dashboard/backend/
+temp-dashboard/
+scripts/
+dashboard/assets/js/config.example.js
+analyzer_config.json
+
+# ==========================================
+# Large Tutorials & Documentation
+# ==========================================
+*.pptx
+Testbook_Content_Submission_Tutorial.pptx
+FORM_FILLING_TUTORIAL.txt
+TUTORIAL.txt
+README.md
+**/README.md
+
+# ==========================================
+# Test Images & Scratch Artifacts
+# ==========================================
+test_css_highlight.png
+compact_ui_test.png
+interactive_states_test.png
+no_hour_test.png
+*_test.png
+verify_*.png
+playwright-report/
+test-results/
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*~
+
+# Scratch scripts
+fix_refinements.py
+clean_popup.py
+clean_mentions.py
+patch_modal.py
+check_302.py
+
+# ==========================================
+# Git, Vercel, Node & Editor Configs
+# ==========================================
+.git
+.gitignore
+.vercel
+.vercel/
+.vercelignore
+package.json
+package-lock.json
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+temp-dashboard
+github-setup/
